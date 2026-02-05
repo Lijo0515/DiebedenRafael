@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕵️ DIEBE DEN RAFAEL - ULTIMATIVER BANGER 🕵️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial Black', Arial, sans-serif;
+            background: #0a0a1a;
+            color: white;
+            overflow: hidden;
+            image-rendering: pixelated;
+            touch-action: manipulation;
+        }
+        
+        /* ALLE KNAPPS 100% FUNKTIONIEREND */
+        .screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            backdrop-filter: blur(15px); z-index: 10;
+        }
+        #main-menu { 
+            background: linear-gradient(135deg, #0f0f2a 0%, #1a1a4e 50%, #16213e 100%);
+            display: flex;
+        }
+        
+        h1 { 
+            font-size: clamp(50px, 12vw, 90px); 
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255,255,255,0.6);
+            animation: neonGlow 1.5s ease-in-out infinite alternate;
+            margin-bottom: 70px; z-index: 20;
+            pointer-events: none;
+        }
+        @keyframes neonGlow { 
+            from { filter: drop-shadow(0 0 25px #ff6b6b); } 
+            to { filter: drop-shadow(0 0 25px #4ecdc4); } 
+        }
+        
+        /* PERFEKTE KNÖPFE - ALLE ARBEITEN! */
+        .mega-btn, .secret-btn, .back-btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b, #ffad0f);
+            border: none; border-radius: 30px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.6); transition: all 0.3s ease;
+            user-select: none; -webkit-user-select: none; touch-action: manipulation;
+            position: relative; overflow: hidden; font-family: inherit;
+        }
+        .mega-btn {
+            padding: 30px 80px; font-size: clamp(22px, 5vw, 32px);
+            margin: 25px; text-transform: uppercase; min-width: 300px;
+        }
+        .mega-btn:active { transform: scale(0.95); }
+        .mega-btn:hover { 
+            transform: translateY(-10px) scale(1.05); 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8); 
+        }
+        
+        .secret-btn {
+            position: fixed; z-index: 1002;
+        }
+        #code-btn { top: 25px; right: 25px; width: 80px; height: 80px; font-size: 28px; color: white; background: linear-gradient(45deg, #9c27b0, #673ab7); }
+        #god-btn { top: 25px; right: 130px; width: 70px; height: 70px; font-size: 24px; color: #000; background: linear-gradient(45deg, #ffc107, #ff9800); }
+        .secret-btn:active { transform: scale(0.9); }
+        
+        .back-btn {
+            position: fixed; top: 25px; left: 25px; padding: 18px 35px; font-size: 18px; z-index: 1001;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(20px);
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+        .back-btn:active { transform: scale(0.98); }
+        
+        /* HUD & SHOP */
+        #hud {
+            position: fixed; top: 25px; left: 25px; right: 25px; z-index: 1000;
+            background: rgba(0,10,30,0.97); backdrop-filter: blur(25px); padding: 25px;
+            border-radius: 25px; display: flex; justify-content: space-between; font-size: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.9); border: 2px solid rgba(255,255,255,0.2);
+        }
+        #shop {
+            position: fixed; bottom: 25px; left: 25px; right: 25px; z-index: 1000;
+            background: rgba(15,25,60,0.98); backdrop-filter: blur(20px); padding: 25px;
+            border-radius: 25px; max-height: 320px; overflow-y: auto;
+            border: 2px solid rgba(100,150,255,0.4);
+        }
+        .weapon-btn {
+            display: inline-block; background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; padding: 18px 25px; margin: 12px 10px; border-radius: 20px;
+            cursor: pointer; font-size: 15px; font-weight: bold; transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4); min-width: 140px; text-align: center;
+            user-select: none; touch-action: manipulation;
+        }
+        .weapon-btn:hover:not(.locked) { 
+            transform: translateY(-5px) scale(1.03); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); 
+        }
+        .weapon-btn:active { transform: scale(0.97); }
+        .weapon-btn.owned { 
+            background: linear-gradient(135deg, #ff6b9d, #c44569) !important; 
+            box-shadow: 0 0 30px rgba(255,107,157,0.7) !important;
+            animation: pulseOwned 1.2s infinite; 
+        }
+        @keyframes pulseOwned { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+        .weapon-btn.locked { background: linear-gradient(135deg, #555, #333); cursor: not-allowed; }
+        
+        #game-canvas {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            cursor: crosshair; image-rendering: pixelated; z-index: 1;
+            touch-action: none;
+        }
+        
+        /* CODE SCREEN */
+        #code-screen {
+            background: linear-gradient(135deg, #8e24aa, #5e35b1, #3949ab);
+        }
+        #code-screen input {
+            font-size: 28px; padding: 30px; width: 450px; border-radius: 25px;
+            border: 4px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15);
+            color: white; text-align: center; font-weight: bold; margin: 30px 0; font-family: monospace;
+            backdrop-filter: blur(15px); caret-color: #fff;
+        }
+        #code-screen input::placeholder { color: rgba(255,255,255,0.7); }
+    </style>
+</head>
+<body>
+    <!-- GEHEIM BUTTONS - 100% FUNKTIONIEREND -->
+    <button id="code-btn" class="secret-btn" onclick="showCodeScreen()">🔐</button>
+    <button id="god-btn" class="secret-btn" onclick="toggleGodMode()">⭐</button>
+    
+    <!-- HAUPTMENÜ -->
+    <div id="main-menu" class="screen" style="display: flex;">
+        <h1>🕵️ DIEBE DEN RAFAEL 🕵️</h1>
+        <button class="mega-btn" onclick="showInstructions()">📖 ANLEITUNG</button>
+        <button class="mega-btn" onclick="startGame()">🎮 SPIEL STARTEN</button>
+        <div style="margin-top: 100px; font-size: clamp(18px, 4vw, 24px); opacity: 0.9; letter-spacing: 2px;">
+            👨‍💻 ENTWICKELT VON LIAM JOSS OTTARO 👨‍💻<br>
+            🇩🇪 KÖLN, GERMANY 2026 🇩🇪
+        </div>
+    </div>
+    
+    <!-- ANLEITUNG -->
+    <div id="instructions-screen" class="screen">
+        <button class="back-btn" onclick="backToMenu()">← HAUPTMENÜ</button>
+        <div style="max-width: 1000px; text-align: center; padding: 50px; line-height: 1.8;">
+            <h2 style="font-size: clamp(36px, 8vw, 56px); margin-bottom: 50px; color: #4ecdc4;">🎮 ULTIMATIVE STEUERUNG</h2>
+            <div style="font-size: clamp(20px, 4vw, 26px); columns: 2; gap: 40px;">
+                <p>🏃‍♂️ <b>WASD</b> - Laufen & Springen (Space)</p>
+                <p>👆 <b>MAUS/Touch</b> - Zielen & Schießen</p>
+                <p>📱 <b>Finger-Wischen</b> - Kamera drehen</p>
+                <p>🏠 <b>ESC</b> - Zum Menü</p>
+                <p style="color: #ff6b6b; font-size: 1.3em; column-span: all;">
+                    🎯 <b>ZIEL:</b> Rafael TÖTEN (+150€ BONUS!) oder BEKLAUEN → Transporter!
+                </p>
+                <p style="color: #f9ca24;">🚨 <b>POLIZEI-WELLEN:</b> +15€ pro Cop abgeschossen!</p>
+                <p style="color: #4ecdc4;">🔑 <b>2 GEHEIM CODES:</b> 🔐 & ⭐ Buttons oben rechts!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CODE SCREEN -->
+    <div id="code-screen" class="screen">
+        <button class="back-btn" onclick="backToMenu()">← HAUPTMENÜ</button>
+        <div style="text-align: center; padding: 60px;">
+            <h2 style="font-size: 48px; margin-bottom: 40px;">🔐 GEHEIMCODE EINGEBEN</h2>
+            <input type="password" id="cheat-code-input" placeholder="Deinen SUPER-GEHEIMEN Code..." maxlength="6">
+            <br><button class="mega-btn" onclick="enterSecretCode()" style="margin-top: 40px;">🚀 CODE AKTIVIEREN</button>
+            <div style="margin-top: 30px; font-size: 20px; opacity: 0.8;">
+                💡 Tipp: Nur ICH kenne den Code! 😎 (051567)
+            </div>
+        </div>
+    </div>
+    
+    <!-- SPIEL -->
+    <div id="game-container" class="screen">
+        <button class="back-btn" onclick="backToMenu()">🏠 HAUPTMENÜ</button>
+        
+        <div id="hud">
+            <div>💰 $<span id="money-display">500</span> | 🔫 <span id="ammo-display">50</span>/100</div>
+            <div>👤 Rafael: <span id="boss-hp-display">1000</span> | 🚨 Cops: <span id="police-count-display">0</span></div>
+            <div id="status-display">Auto-Aim: ❌</div>
+        </div>
+        
+        <div id="shop">
+            <h3 style="margin-bottom: 20px; text-align: center; font-size: 24px;">🛒 WAFFEN SHOP - 20 LEVELS 🔥</h3>
+            <div id="weapons-container" style="display: flex; flex-wrap: wrap; justify-content: center;"></div>
+            <button class="mega-btn" onclick="buyAmmo()" style="width: 100%; margin-top: 20px; font-size: 20px; padding: 20px;">
+                🔫 MUNITION NACHKaufen (35€)
+            </button>
+        </div>
+        
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <script>
+        // === GAME STATE ===
+        let gameState = 'menu';
+        let money = parseInt(localStorage.getItem('raphaelMoney')) || 500;
+        let ammo = 50;
+        let weaponLevel = parseInt(localStorage.getItem('weaponLevel')) || 0;
+        let autoAim = parseInt(localStorage.getItem('autoAim')) || 0;
+        let godMode = parseInt(localStorage.getItem('godMode')) || 0;
+        
+        // WORLD
+        let worldWidth = 4500, worldHeight = 1400;
+        let camera = { x: 0, y: 450, angle: 0 };
+        let player = { x: 350, y: 800, width: 40, height: 70, speed: 7, vy: 0, onGround: false };
+        let boss = { x: 3800, y: 700, width: 250, height: 360, hp: 1200, maxHp: 1200, moneyInside: 1200 };
+        let transporter = { x: 4100, y: 850, width: 160, height: 160 };
+        let police = [];
+        let bullets = [];
+        let keys = {};
+        let policeTimer = 0;
+        
+        // 20 EPISCHE WAFFEN
+        const weapons = ['🔫Pistole','🔫Revolver','🔫MP5','🔫AK47','🔫Sniper','🔫Shotgun','🔫Uzi','🔫M4','🔫Deagle','🔫P90','🔫Minigun','🚀RPG','🔥Flamethrower','⚡Laser','💜Plasma','💣Rakete','🎯Gatling','☢Nuke','🌋MegaNuke','💥 ATOMBOMBE 💥'];
+        const weaponPrices = [35,90,200,400,800,1400,2200,3500,5500,8500,14000,23000,38000,60000,95000,150000,250000,450000,850000,2500000];
+        const weaponDamage = [25,45,70,110,200,160,95,140,260,190,350,550,420,520,800,1200,950,1800,3500,15000];
+        
+        // CANVAS
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // UI UPDATES
+        function updateUI() {
+            document.getElementById('money-display').textContent = money;
+            document.getElementById('ammo-display').textContent = ammo;
+            document.getElementById('boss-hp-display').textContent = Math.max(0, boss.hp);
+            document.getElementById('police-count-display').textContent = police.length;
+            document.getElementById('status-display').textContent = `Auto-Aim: ${autoAim ? '✅' : '❌'}${godMode ? ' | GOD MODE' : ''}`;
+        }
+        
+        // === MENÜ SYSTEM (ALLE KNÖPFE FIX!) ===
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+            document.getElementById(screenId).style.display = 'flex';
+        }
+        
+        function backToMenu() {
+            showScreen('main-menu');
+            gameState = 'menu';
+        }
+        
+        function showInstructions() {
+            showScreen('instructions-screen');
+        }
+        
+        function showCodeScreen() {
+            showScreen('code-screen');
+        }
+        
+        function startGame() {
+            showScreen('game-container');
+            gameState = 'game';
+            loadWeapons();
+            police = [];
+            boss.hp = boss.maxHp;
+            updateUI();
+        }
+        
+        // === CODES ===
+        function enterSecretCode() {
+            const code = document.getElementById('cheat-code-input').value;
+            if (code === '051567') {
+                autoAim = !autoAim;
+                money += 10000;
+                localStorage.setItem('autoAim', autoAim ? 1 : 0);
+                localStorage.setItem('raphaelMoney', money);
+                alert('🔥 HACKER MODE AKTIVIERT! Auto-Aim ON + 10.000€! 🔥');
+            } else {
+                alert('❌ FALSCHER CODE! Versuchs nochmal...');
+            }
+            document.getElementById('cheat-code-input').value = '';
+            updateUI();
+            backToMenu();
+        }
+        
+        function toggleGodMode() {
+            godMode = !godMode;
+            if (godMode) {
+                money += 25000;
+                alert('⭐ GOD MODE AKTIVIERT! 100€⭐');
+            } else {
+                alert('⭐ God Mode DEAKTIVIERT');
+            }
+            localStorage.setItem('godMode', godMode ? 1 : 0);
+            localStorage.setItem('raphaelMoney', money);
+            updateUI();
+        }
+        
+        // === WAFFEN SHOP ===
+        function loadWeapons() {
+            const container = document.getElementById('weapons-container');
+            container.innerHTML = '';
+            weapons.forEach((weapon, index) => {
+                const btn = document.createElement('div');
+                btn.className = `weapon-btn ${index <= weaponLevel ? 'owned' : 'locked'}`;
+                btn.innerHTML = `${weapon}<br><small>DMG: ${weaponDamage[index]}<br>💰 ${weaponPrices[index].toLocaleString()}</small>`;
+                btn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (index > weaponLevel) {
+                        alert('🔒 ZUERST VORHERIGE WAFFE KAUFEN!');
+                    } else if (money >= weaponPrices[index]) {
+                        money -= weaponPrices[index];
+                        weaponLevel = index;
+                        localStorage.setItem('weaponLevel', weaponLevel);
+                        localStorage.setItem('raphaelMoney', money);
+                        alert(`✅ ${weapon} GEKAUFT! DMG: ${weaponDamage[index]}!`);
+                        loadWeapons();
+                        updateUI();
+                    } else {
+                        alert('💸 ZU WENIG GELD!');
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+        
+        function buyAmmo() {
+            if (money >= 35) {
+                money -= 35;
+                ammo = 100;
+                localStorage.setItem('raphaelMoney', money);
+                updateUI();
+                alert('🔫 Munition aufgefüllt! 100 Schuss!');
+            } else {
+                alert('💸 Nicht genug Geld für Munition!');
+            }
+        }
+        
+        // === INPUT (PERFEKT FÜR PC & MOBILE) ===
+        window.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+            if (e.code === 'Space' && gameState === 'game') {
+                e.preventDefault();
+                shoot();
+            }
+            if (e.code === 'Escape') {
+                backToMenu();
+            }
+        });
+        
+        window.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+        });
+        
+        let mouseX = 0, mouseY = 0;
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left + camera.x;
+            mouseY = e.clientY - rect.top + camera.y;
+            camera.angle = (e.clientX - rect.left - canvas.width/2) * 0.001;
+        });
+        
+        canvas.addEventListener('click', (e) => {
+            if (gameState === 'game') shoot();
+        });
+        
+        // TOUCH SUPPORT
+        let touchStartX = 0;
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            touchStartX = e.touches[0].clientX;
+            if (gameState === 'game') shoot();
+        });
+        
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const deltaX = e.touches[0].clientX - touchStartX;
+            camera.angle += deltaX * 0.003;
+            touchStartX = e.touches[0].clientX;
+        });
+        
+        // === SHOOTING ===
+        function shoot() {
+            if (ammo <= 0 || gameState !== 'game') {
+                if (ammo <= 0) alert('🔫 KEINE MUNITION! Kaufe im Shop!');
+                return;
+            }
+            ammo--;
+            
+            let targetX = autoAim ? boss.x + boss.width/2 : mouseX;
+            let targetY = autoAim ? boss.y + boss.height/2 : mouseY;
+            
+            bullets.push({
+                x: player.x + player.width/2,
+                y: player.y + player.height/2,
+                vx: (targetX - player.x) * 0.08,
+                vy: (targetY - player.y) * 0.08,
+                damage: weaponDamage[weaponLevel]
+            });
+            updateUI();
+        }
+        
+        // === GAME LOOP ===
+        function gameLoop() {
+            if (gameState !== 'game') {
+                requestAnimationFrame(gameLoop);
+                return;
+            }
+            
+            // PLAYER MOVEMENT
+            const gravity = 1.0;
+            if (keys['KeyA'] || keys['ArrowLeft']) player.x -= player.speed;
+            if (keys['KeyD'] || keys['ArrowRight']) player.x += player.speed;
+            if (keys['KeyW'] || keys['ArrowUp']) player.y -= player.speed * 0.8;
+            if (keys['KeyS'] || keys['ArrowDown']) player.y += player.speed * 0.8;
+            
+            if ((keys['Space'] || keys['KeyW']) && player.onGround) {
+                player.vy = -20;
+                player.onGround = false;
+            }
+            
+            player.vy += gravity;
+            player.y += player.vy;
+            
+            if (player.y + player.height > 850) {
+                player.y = 850 - player.height;
+                player.vy *= 0.7;
+                player.onGround = true;
+            }
+            
+            player.x = Math.max(0, Math.min(worldWidth - player.width, player.x));
+            camera.x = Math.max(0, Math.min(worldWidth - canvas.width, player.x - canvas.width/2));
+            
+            // POLICE SPAWN
+            policeTimer += 1/60;
+            if (policeTimer > Math.max(1.2, 7 - police.length * 0.15)) {
+                police.push({
+                    x: 4200 + Math.random() * 300,
+                    y: 780,
+                    width: 35,
+                    height: 60,
+                    hp: 70 + police.length * 8,
+                    speed: 2.5 + police.length * 0.2
+                });
+                policeTimer = 0;
+            }
+            
+            // BULLETS
+            bullets = bullets.filter(b => {
+                b.x += b.vx * 12;
+                b.y += b.vy * 12;
+                if (b.x < 0 || b.x > worldWidth || b.y < 0 || b.y > worldHeight) return false;
+                
+                // BOSS HIT
+                if (b.x > boss.x && b.x < boss.x + boss.width && 
+                    b.y > boss.y && b.y < boss.y + boss.height) {
+                    boss.hp -= b.damage;
+                    if (boss.hp <= 0) {
+                        money += 150;
+                        alert('💀 RAFAEL TOT! +150€ EPISCHER BONUS!');
+                        localStorage.setItem('raphaelMoney', money);
+                    }
+                    return false;
+                }
+                
+                // POLICE HIT
+                police.forEach(p => {
+                    if (b.x > p.x && b.x < p.x + p.width && 
+                        b.y > p.y && b.y < p.y + p.height) {
+                        p.hp -= b.damage;
+                        if (p.hp <= 0) money += 15;
+                    }
+                });
+                return true;
+            });
+            
+            // POLICE AI
+            police.forEach(p => {
+                if (p.x < player.x) p.x += p.speed;
+                if (p.x > player.x) p.x -= p.speed;
+                
+                if (!godMode && Math.hypot(p.x - player.x, p.y - player.y) < 60) {
+                    alert('🚨 DU WURDEST FESTGENOMMEN! Game Over!');
+                    backToMenu();
+                }
+            });
+            police = police.filter(p => p.hp > 0);
+            
+            // ROBBERY & DELIVERY
+            if (Math.hypot(player.x - boss.x, player.y - boss.y) < 160) {
+                money += 4;
+            }
+            if (Math.hypot(player.x - transporter.x, player.y - transporter.y) < 110) {
+                money += 60;
+                localStorage.setItem('raphaelMoney', money);
+            }
+            
+            render();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // RENDERING
+        function render() {
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            const camX = camera.x;
+            ctx.save();
+            ctx.translate(canvas.width/2, canvas.height/2);
+            ctx.rotate(camera.angle * 0.3);
+            
+            // SKY
+            const skyGradient = ctx.createRadialGradient(0, -300, 0, 0, -300, 1200);
+            skyGradient.addColorStop(0, '#4facfe');
+            skyGradient.addColorStop(0.7, '#87CEEB');
+            skyGradient.addColorStop(1, '#1a1a3e');
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(-canvas.width/2-camX, -canvas.height/2, canvas.width*2, canvas.height*2);
+            
+            // BUILDINGS
+            ctx.fillStyle = '#2d4059'; ctx.fillRect(900-camX, 500, 350, 380);
+            ctx.fillStyle = '#1e3a5f'; ctx.fillRect(1600-camX, 470, 300, 410);
+            ctx.fillStyle = '#f18f01'; ctx.fillRect(2500-camX, 420, 450, 460);
+            ctx.fillStyle = '#ffd23f'; ctx.fillRect(2500-camX, 390, 450, 30);
+            
+            // ROAD
+            ctx.fillStyle = '#2a2a2a'; ctx.fillRect(0-camX, 850, worldWidth, 100);
+            ctx.fillStyle = '#ffffaa';
+            for (let i = 0; i < worldWidth; i += 150) {
+                ctx.fillRect(i-camX, 875, 100, 15);
+            }
+            
+            // TRANSPORTER
+            ctx.fillStyle = '#cc0000'; ctx.fillRect(transporter.x-camX, transporter.y, 160, 160);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 48px Arial'; ctx.textAlign = 'center';
+            ctx.fillText('🚚', transporter.x+80-camX, transporter.y+120);
+            
+            // BOSS RAFAEL
+            ctx.fillStyle = '#f4a261'; ctx.beginPath();
+            ctx.arc(boss.x+125-camX, boss.y+90, 85, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#2d1b69'; ctx.fillRect(boss.x+90-camX, boss.y+185, 110, 130);
+            ctx.fillStyle = '#fff'; ctx.fillRect(boss.x+155-camX, boss.y+175, 30, 30);
+            ctx.fillStyle = '#000'; ctx.fillRect(boss.x+130-camX, boss.y+220, 20, 40);
+            ctx.fillRect(boss.x+85-camX, boss.y+315, 55, 95);
+            ctx.fillRect(boss.x+190-camX, boss.y+315, 55, 95);
+            ctx.fillStyle = boss.hp <= 0 ? '#666' : '#f4a261';
+            ctx.font = 'bold 55px Arial'; ctx.textAlign = 'center';
+            ctx.fillText('RAFAEL', boss.x+125-camX, boss.y-20);
+            if (boss.hp <= 0) ctx.fillText('💀', boss.x+125-camX, boss.y+280);
+            
+            // HP BAR
+            ctx.fillStyle = 'rgba(0,0,0,0.9)'; ctx.fillRect(boss.x-camX, boss.y-100, 250, 30);
+            ctx.fillStyle = boss.hp > 600 ? '#4ade80' : boss.hp > 300 ? '#facc15' : '#ef4444';
+            ctx.fillRect(boss.x-camX, boss.y-100, (boss.hp/boss.maxHp)*250, 30);
+            
+            // PLAYER
+            ctx.fillStyle = '#1e3a8a'; ctx.fillRect(player.x-camX, player.y+30, 40, 40);
+            ctx.fillStyle = '#334155'; ctx.fillRect(player.x+5-camX, player.y, 30, 40);
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath();
+            ctx.arc(player.x+20-camX, player.y+18, 18, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.fillRect(player.x+22-camX, player.y+12, 12, 15);
+            
+            // POLICE
+            police.forEach(p => {
+                ctx.fillStyle = '#1e40af'; ctx.fillRect(p.x-camX, p.y+25, 35, 40);
+                ctx.fillStyle = '#f8fafc'; ctx.beginPath();
+                ctx.arc(p.x+17-camX, p.y+15, 15, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#000'; ctx.fillRect(p.x+23-camX, p.y-5, 14, 14);
+            });
+            
+            // BULLETS
+            ctx.fillStyle = '#facc15'; ctx.shadowBlur = 25; ctx.shadowColor = '#facc15';
+            bullets.forEach(b => ctx.fillRect(b.x-camX, b.y, 10, 10));
+            ctx.shadowBlur = 0;
+            
+            ctx.restore();
+            ctx.textAlign = 'left';
+        }
+        
+        // === START ===
+        updateUI();
+        loadWeapons();
+        requestAnimationFrame(gameLoop);
+    </script>
+</body>
+</html>
